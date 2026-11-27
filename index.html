@@ -409,6 +409,119 @@
 
     </style>
 
+<style>
+
+    /* ================= MEJORAS DE ACCESIBILIDAD Y GALERÍAS ================= */
+    .notificacion:empty {
+        display: none;
+    }
+
+    .grid-botones button:focus-visible,
+    .pdf-btn:focus-visible,
+    .btn-regresar:focus-visible,
+    a:focus-visible,
+    .lightbox-cerrar:focus-visible {
+        outline: 3px solid #fbc02d;
+        outline-offset: 3px;
+    }
+
+    .galeria-pilares,
+    .galeria-vistazos,
+    .galeria-expresiones {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .galeria-pilares img,
+    .galeria-vistazos img,
+    .galeria-expresiones img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-top: 0;
+        cursor: zoom-in;
+        box-shadow: 0 4px 10px rgba(0,0,0,.18);
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .galeria-pilares img:hover,
+    .galeria-vistazos img:hover,
+    .galeria-expresiones img:hover {
+        transform: scale(1.025);
+        box-shadow: 0 7px 16px rgba(0,0,0,.22);
+    }
+
+    /* Visor de fotografías */
+    .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        padding: 60px 20px 20px;
+        background: rgba(0,0,0,.92);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lightbox.activo {
+        display: flex;
+    }
+
+    .lightbox img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(100%, 1200px);
+        max-height: 85vh;
+        object-fit: contain;
+        margin: 0;
+        border-radius: 8px;
+    }
+
+    .lightbox-cerrar {
+        position: absolute;
+        top: 12px;
+        right: 22px;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #222;
+        font-size: 34px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    body.lightbox-abierto {
+        overflow: hidden;
+    }
+
+    @media (max-width: 480px) {
+        .logo-title { font-size: 20px; }
+        .hero { height: 190px; }
+        section { padding: 14px; }
+        .galeria-pilares,
+        .galeria-vistazos,
+        .galeria-expresiones { padding: 10px; gap: 10px; }
+        .galeria-pilares img,
+        .galeria-vistazos img,
+        .galeria-expresiones img { height: 190px; }
+        .stats { flex-wrap: wrap; }
+        .stat-item { min-width: 100px; }
+        .whatsapp-float {
+            width: 54px;
+            height: 54px;
+            right: 14px;
+            bottom: 14px;
+        }
+    }
+
+</style>
+
 </head>
 
 <body>
@@ -502,7 +615,7 @@
 
         </button>
 		
-		<a href="https://www.facebook.com/share/v/1DSSXGXFt2/" target="_blank">Video</a>
+		<a href="https://www.facebook.com/share/v/1DSSXGXFt2/" target="_blank" rel="noopener noreferrer">Video</a>
 
          <button onclick="mostrarVista('faenas1')">
                 🍃 Faenas pueblo
@@ -534,7 +647,7 @@
 
     <section id="faenas1" class="vista hidden">
 
-        <button class="btn-regresar" onclick="mostrarVista('altepetl')">
+        <button class="btn-regresar" onclick="mostrarVista('menu-principal')">
 
             ← Regresar
 
@@ -574,11 +687,11 @@
 
     <div class="galeria-pilares">
 
-        <img src="fotos/Acondicionamiento.jpg" alt="Foto 1">
+        <img src="fotos/Acondicionamiento.jpg" alt="Actividad comunitaria">
 
-        <img src="fotos/Taekwondo.jpg" alt="Foto 2">
+        <img src="fotos/Taekwondo.jpg" alt="Actividad comunitaria">
 
-        <img src="fotos/Baloncesto.jpeg" alt="Foto 3">
+        <img src="fotos/Baloncesto.jpeg" alt="Actividad comunitaria">
 
         <img src="fotos/Toma de Signos.jpeg" alt="Foto 4">
 
@@ -707,11 +820,11 @@
 		 
 		 <div class="galeria-expresiones">
 		 
-		  <!-- <img src="fotos/loading.png" alt="Foto 1"> -->
+		  <!-- <img src="fotos/loading.png" alt="Actividad comunitaria"> -->
 		  
-		  <img src="fotos/grupo wa 1.jpeg" alt="Foto 2">
+		  <img src="fotos/grupo wa 1.jpeg" alt="Actividad comunitaria">
 		  
-		  <img src="fotos/grupo wa 2.jpeg" alt="Foto 3">
+		  <img src="fotos/grupo wa 2.jpeg" alt="Actividad comunitaria">
 
          </div>
 
@@ -732,17 +845,17 @@
 
         <h2> Programa Altepetl</h2>
 
-         <a href="https://www.facebook.com/share/v/1DSSXGXFt2/" target="_blank">Video</a>
+         <a href="https://www.facebook.com/share/v/1DSSXGXFt2/" target="_blank" rel="noopener noreferrer">Video</a>
 		 
 		 <div class="galeria-vistazos">
 
-        <img src="fotos/c1sco.jpeg" alt="Foto 1">
+        <img src="fotos/c1sco.jpeg" alt="Actividad comunitaria">
 		
-		<img src="fotos/c1sco 1.jpeg" alt="Foto 1">
+		<img src="fotos/c1sco 1.jpeg" alt="Actividad comunitaria">
 
-        <img src="fotos/c1sco 2.jpeg" alt="Foto 2">
+        <img src="fotos/c1sco 2.jpeg" alt="Actividad comunitaria">
 
-        <img src="fotos/c1sco 3.jpeg" alt="Foto 3">
+        <img src="fotos/c1sco 3.jpeg" alt="Actividad comunitaria">
 
         <img src="fotos/c1sco 4.jpeg" alt="Foto 4">
 
@@ -881,11 +994,11 @@
 		 
 		<!-- <div class="galeria-cursos"> -->
 
-         <img src="fotos/centro de salud 1.jpeg" alt="Foto 1"> 
+         <img src="fotos/centro de salud 1.jpeg" alt="Actividad comunitaria"> 
 
-         <img src="fotos/consultorio sus.jpeg" alt="Foto 2">
+         <img src="fotos/consultorio sus.jpeg" alt="Actividad comunitaria">
 
-         <img src="fotos/agua abasto.png" alt="Foto 3">
+         <img src="fotos/agua abasto.png" alt="Actividad comunitaria">
 		 
 
     </div>
@@ -971,7 +1084,7 @@
 
     <!-- ================= WHATSAPP ================= -->
 
-    <a href="https://wa.me/5644082342"
+    <a href="https://wa.me/525644082342"
 
        class="whatsapp-float"
 
@@ -992,26 +1105,73 @@
     <!-- ================= SCRIPT ================= -->
 
     <script>
+        "use strict";
 
-        function mostrarVista(idVista){
+        function mostrarVista(idVista) {
+            const destino = document.getElementById(idVista);
 
-            const vistas = document.querySelectorAll('.vista');
+            // Evita errores si un botón apunta a una sección inexistente.
+            if (!destino || !destino.classList.contains("vista")) {
+                console.warn("No se encontró la sección solicitada:", idVista);
+                return;
+            }
 
-            vistas.forEach(vista => {
-                vista.classList.add('hidden');
+            document.querySelectorAll(".vista").forEach((vista) => {
+                vista.classList.add("hidden");
             });
 
-            document
-                .getElementById(idVista)
-                .classList
-                .remove('hidden');
+            destino.classList.remove("hidden");
 
             window.scrollTo({
-                top:0,
-                behavior:'smooth'
+                top: 0,
+                behavior: "smooth"
             });
         }
 
+        document.addEventListener("DOMContentLoaded", () => {
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImagen = document.getElementById("lightboxImagen");
+            const cerrar = document.getElementById("lightboxCerrar");
+
+            if (!lightbox || !lightboxImagen || !cerrar) {
+                console.warn("No se encontró el visor de fotografías.");
+                return;
+            }
+
+            function cerrarLightbox() {
+                lightbox.classList.remove("activo");
+                document.body.classList.remove("lightbox-abierto");
+                lightboxImagen.src = "";
+                lightboxImagen.alt = "Fotografía ampliada";
+            }
+
+            // Abre las fotografías de las galerías al hacer clic.
+            document.querySelectorAll(
+                ".galeria-pilares img, .galeria-vistazos img, .galeria-expresiones img"
+            ).forEach((foto) => {
+                foto.addEventListener("click", () => {
+                    lightboxImagen.src = foto.currentSrc || foto.src;
+                    lightboxImagen.alt = foto.alt || "Fotografía ampliada";
+                    lightbox.classList.add("activo");
+                    document.body.classList.add("lightbox-abierto");
+                    cerrar.focus();
+                });
+            });
+
+            cerrar.addEventListener("click", cerrarLightbox);
+
+            lightbox.addEventListener("click", (evento) => {
+                if (evento.target === lightbox) {
+                    cerrarLightbox();
+                }
+            });
+
+            document.addEventListener("keydown", (evento) => {
+                if (evento.key === "Escape" && lightbox.classList.contains("activo")) {
+                    cerrarLightbox();
+                }
+            });
+        });
     </script>
 
 
