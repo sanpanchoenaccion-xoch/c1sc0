@@ -596,9 +596,11 @@
                 🌿 Ordenamiento ecológico
             </button>
 			
-			<a class="pdf-btn" href="presupuestoparticiptivo.pdf" target="_blank">
+			<button class="pdf-btn" type="button" onclick="mostrarVista('pdf-presupuestoparticiptivo')">
                 🏥 Presupuesto participativo
-            </a>
+            </button>
+			
+			
 
 
         </div>
@@ -1024,15 +1026,15 @@
         <h2>Ordenamiento ecológico</h2>
         <p>Consulta el documento directamente desde esta página.</p>
 
-        <div class="pdf-toolbar">
-            <a class="pdf-descargar" href="programaordenamiento.pdf" download>
-                <i class="fa-solid fa-download" aria-hidden="true"></i>
-                Descargar PDF
-            </a>
-            <a class="pdf-nueva-pestana" href="programaordenamiento.pdf" target="_blank" rel="noopener noreferrer">
-                Abrir en otra pestaña
-            </a>
-        </div>
+        <!-- <div class="pdf-toolbar"> -->
+            <!-- <a class="pdf-descargar" href="programaordenamiento.pdf" download> -->
+                <!-- <i class="fa-solid fa-download" aria-hidden="true"></i> -->
+                <!-- Descargar PDF -->
+            <!-- </a> -->
+            <!-- <a class="pdf-nueva-pestana" href="programaordenamiento.pdf" target="_blank" rel="noopener noreferrer"> -->
+                <!-- Abrir en otra pestaña -->
+            <!-- </a> -->
+        <!-- </div> -->
 
         <div class="pdf-contenedor">
             <iframe
@@ -1041,6 +1043,98 @@
                 loading="lazy">
                 Tu navegador no puede mostrar este PDF.
                 <a href="programaordenamiento.pdf">Descarga el documento aquí.</a>
+            </iframe>
+        </div>
+    </section>
+
+    <style>
+        .pdf-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .pdf-descargar,
+        .pdf-nueva-pestana {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .pdf-descargar {
+            color: #fff;
+            background: #2f5d3a;
+        }
+
+        .pdf-nueva-pestana {
+            color: #2f5d3a;
+            background: #e8f0e8;
+        }
+
+        .pdf-contenedor {
+            width: 100%;
+            height: 75vh;
+            min-height: 480px;
+            overflow: hidden;
+            border: 1px solid #d5ddd5;
+            border-radius: 12px;
+            background: #f1f1f1;
+            box-shadow: 0 4px 14px rgba(0,0,0,.12);
+        }
+
+        .pdf-contenedor iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 600px) {
+            .pdf-contenedor {
+                height: 70vh;
+                min-height: 420px;
+            }
+
+            .pdf-toolbar > a {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+	
+	<!-- ================= VISOR PDF: Presupuesto Participtivo ================= -->
+
+    <section id="pdf-ordenamiento" class="vista hidden">
+        <button class="btn-regresar" type="button" onclick="mostrarVista('menu-principal')">
+            ← Regresar
+        </button>
+
+        <h2>Presupuesto participativo</h2>
+        <p>Consulta el documento directamente desde esta página.</p>
+
+        <!-- <div class="pdf-toolbar"> -->
+            <!-- <a class="pdf-descargar" href="programaordenamiento.pdf" download> -->
+                <!-- <i class="fa-solid fa-download" aria-hidden="true"></i> -->
+                <!-- Descargar PDF -->
+            <!-- </a> -->
+            <!-- <a class="pdf-nueva-pestana" href="programaordenamiento.pdf" target="_blank" rel="noopener noreferrer"> -->
+                <!-- Abrir en otra pestaña -->
+            <!-- </a> -->
+        <!-- </div> -->
+
+        <div class="pdf-contenedor">
+            <iframe
+                src="programaordenamiento.pdf"
+                title="Presupuesto Participativo"
+                loading="lazy">
+                Tu navegador no puede mostrar este PDF.
+                <a href="presupuestoparticiptivo.pdf">Descarga el documento aquí.</a>
             </iframe>
         </div>
     </section>
